@@ -1,0 +1,52 @@
+{% extends "base.html" %} {% block title %} Patient Dashboard {% endblock %} {%
+block content %} {% include "navbar.html" %}
+
+<div class="dashboard">
+  {% include "sidebar.html" %}
+
+  <div class="content">
+    <h2>Welcome {{ patient.name }} 👋</h2>
+
+    <p>Manage your health with MedConnectAI</p>
+
+    <div class="cards">
+      <div class="card dashboard-card">
+        <h4>Nearby Doctors</h4>
+
+        <h2>120</h2>
+      </div>
+
+      <div class="card dashboard-card">
+        <h4>Appointments</h4>
+
+        <h2>4</h2>
+      </div>
+
+      <div class="card dashboard-card">
+        <h4>Available Today</h4>
+
+        <h2>58</h2>
+      </div>
+
+      <div class="card dashboard-card">
+        <h4>AI Assistant</h4>
+
+        <h2>Online</h2>
+      </div>
+    </div>
+
+    <h3 class="mt-5">Specializations</h3>
+
+    <div class="specialization">
+      <button class="btn btn-outline-primary">❤️ Cardiologist</button>
+
+      <button class="btn btn-outline-primary">🧠 Neurologist</button>
+
+      <button class="btn btn-outline-primary">🦷 Dentist</button>
+
+      <button class="btn btn-outline-primary">🦴 Orthopedic</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

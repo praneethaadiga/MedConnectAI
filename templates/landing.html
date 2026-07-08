@@ -1,0 +1,86 @@
+{% extends 'base.html' %} {% block title %} MedConnectAI {% endblock %} {% block
+content %}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#"> 🏥 MedConnectAI </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold">AI Powered Healthcare Platform</h1>
+
+        <p class="lead">
+          Find nearby doctors, book appointments and chat with our AI medical
+          assistant.
+        </p>
+
+        <div class="mt-4">
+          <a href="/patient/login" class="btn btn-light btn-lg me-3">
+            Patient Login
+          </a>
+
+          <a href="/doctor/login" class="btn btn-outline-light btn-lg">
+            Doctor Login
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-center">
+        <img
+          src="{{ url_for('static', filename='images/doctor.png') }}"
+          class="img-fluid hero-image"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card feature-card">
+        <div class="card-body text-center">
+          <h1>🤖</h1>
+
+          <h4>AI Assistant</h4>
+
+          <p>Get symptom guidance using Ollama AI.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card feature-card">
+        <div class="card-body text-center">
+          <h1>👨‍⚕️</h1>
+
+          <h4>Nearby Doctors</h4>
+
+          <p>Find doctors around your location.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card feature-card">
+        <div class="card-body text-center">
+          <h1>📅</h1>
+
+          <h4>Appointments</h4>
+
+          <p>Book appointments instantly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 MedConnectAI</p>
+</footer>
+
+{% endblock %}

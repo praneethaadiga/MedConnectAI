@@ -1,0 +1,138 @@
+{% extends "base.html" %} {% block title %} Doctor Dashboard {% endblock %} {%
+block content %} {% include "navbar.html" %}
+
+<div class="container mt-5">
+  <h2>Welcome Dr. {{ doctor.name }}</h2>
+
+  <hr />
+
+  <!-- Availability Button -->
+
+  {% if doctor.available %}
+
+  <a
+    href="{{ url_for('doctor.toggle_availability') }}"
+    class="btn btn-success mb-4"
+  >
+    🟢 Available
+  </a>
+
+  {% else %}
+
+  <a
+    href="{{ url_for('doctor.toggle_availability') }}"
+    class="btn btn-danger mb-4"
+  >
+    🔴 Unavailable
+  </a>
+
+  {% endif %}
+
+  <!-- Statistics -->
+
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h5>Pending</h5>
+
+          <h2>{{ pending }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h5>Accepted</h5>
+
+          <h2>{{ accepted }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h5>Rejected</h5>
+
+          <h2>{{ rejected }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="mb-3">Today's Appointments</h3>
+
+  <table class="table table-hover table-bordered">
+    <thead class="table-primary">
+      <tr>
+        <th>Patient</th>
+
+        <th>Date</th>
+
+        <th>Time</th>
+
+        <th>Status</th>
+
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for appointment in appointments %}
+
+      <tr>
+        <td>{{ appointment.patient.name }}</td>
+
+        <td>{{ appointment.appointment_date }}</td>
+
+        <td>{{ appointment.appointment_time }}</td>
+
+        <td>
+          {% if appointment.status=="Pending" %}
+
+          <span class="badge bg-warning"> Pending </span>
+
+          {% elif appointment.status=="Accepted" %}
+
+          <span class="badge bg-success"> Accepted </span>
+
+          {% else %}
+
+          <span class="badge bg-danger"> Rejected </span>
+
+          {% endif %}
+        </td>
+
+        <td>
+          {% if appointment.status=="Pending" %}
+
+          <a
+            href="{{ url_for('doctor.accept_appointment', appointment_id=appointment.id) }}"
+            class="btn btn-success btn-sm"
+          >
+            Accept
+          </a>
+
+          <a
+            href="{{ url_for('doctor.reject_appointment', appointment_id=appointment.id) }}"
+            class="btn btn-danger btn-sm"
+          >
+            Reject
+          </a>
+
+          {% else %}
+
+          <span class="text-muted"> No Action </span>
+
+          {% endif %}
+        </td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

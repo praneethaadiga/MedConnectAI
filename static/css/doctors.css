@@ -1,0 +1,35 @@
+.doctor-card {
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  border: none;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+  transition: 0.3s;
+}
+
+.doctor-card:hover {
+  transform: translateY(-8px);
+}
+
+.doctor-card img {
+  height: 220px;
+
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body h5 {
+  font-weight: bold;
+}
+
+.badge {
+  font-size: 14px;
+
+  padding: 8px 12px;
+}

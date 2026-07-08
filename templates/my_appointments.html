@@ -1,0 +1,111 @@
+<!-- {% extends "base.html" %} {% block content %} {% include "navbar.html" %}
+
+<div class="container mt-5">
+  <h2>My Appointments</h2>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Doctor</th>
+
+        <th>Date</th>
+
+        <th>Time</th>
+
+        <th>Queue</th>
+
+        <th>Wait</th>
+
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for a in appointments %}
+
+      <tr>
+        <td>{{ a.doctor.name }}</td>
+
+        <td>{{ a.appointment_date }}</td>
+
+        <td>{{ a.appointment_time }}</td>
+
+        <td>{{ a.queue_number }}</td>
+
+        <td>{{ a.estimated_wait }} mins</td>
+
+        <td>
+          <span class="badge bg-warning"> {{ a.status }} </span>
+        </td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %} -->
+{% extends "base.html" %} {% block title %} My Appointments {% endblock %} {%
+block content %} {% include "navbar.html" %}
+
+<div class="container mt-5">
+  <h2 class="mb-4">My Appointments</h2>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-primary">
+      <tr>
+        <th>Doctor</th>
+
+        <th>Hospital</th>
+
+        <th>Date</th>
+
+        <th>Time</th>
+
+        <th>Queue</th>
+
+        <th>Waiting</th>
+
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for appointment in appointments %}
+
+      <tr>
+        <td>{{ appointment.doctor.name }}</td>
+
+        <td>{{ appointment.doctor.hospital }}</td>
+
+        <td>{{ appointment.appointment_date }}</td>
+
+        <td>{{ appointment.appointment_time }}</td>
+
+        <td>{{ appointment.queue_number }}</td>
+
+        <td>{{ appointment.estimated_wait }} mins</td>
+
+        <td>
+          {% if appointment.status=="Pending" %}
+
+          <span class="badge bg-warning"> Pending </span>
+
+          {% elif appointment.status=="Accepted" %}
+
+          <span class="badge bg-success"> Accepted </span>
+
+          {% else %}
+
+          <span class="badge bg-danger"> Rejected </span>
+
+          {% endif %}
+        </td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %} {% block title %} Nearby Doctors {% endblock %} {%
+block content %} {% include "navbar.html" %}
+
+<div class="container mt-4">
+  <h2 class="mb-4">Nearby Doctors</h2>
+
+  <form method="GET">
+    <div class="row">
+      <div class="col-md-5">
+        <input
+          type="text"
+          class="form-control"
+          name="search"
+          placeholder="Search Doctor"
+        />
+      </div>
+
+      <div class="col-md-4">
+        <select name="specialization" class="form-select">
+          <option value="">All Specializations</option>
+
+          {% for s in specializations %}
+
+          <option value="{{ s }}">{{ s }}</option>
+
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <button class="btn btn-primary w-100">Search</button>
+      </div>
+    </div>
+  </form>
+
+  <hr />
+
+  <div class="row">
+    {% for doctor in doctors %}
+
+    <div class="col-lg-4 col-md-6 mt-4">
+      <div class="card doctor-card">
+        <img
+          src="{{ url_for('static', filename='images/doctor.png') }}"
+          class="card-img-top"
+        />
+
+        <div class="card-body">
+          <h5>{{ doctor.name }}</h5>
+
+          <p><strong>{{ doctor.specialization }}</strong></p>
+
+          <p>🏥 {{ doctor.hospital }}</p>
+
+          <p>⭐ {{ doctor.rating }}</p>
+
+          <p>💰 ₹{{ doctor.consultation_fee }}</p>
+
+          <p>📍 {{ doctor.address }}</p>
+
+          <p>
+            {% if doctor.available %}
+            <span class="badge bg-success">Available</span>
+            {% else %}
+            <span class="badge bg-danger">Unavailable</span>
+            {% endif %}
+          </p>
+
+          <a
+            href="/appointment/book/{{ doctor.id }}"
+            class="btn btn-success w-100"
+          >
+            Book Appointment
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
