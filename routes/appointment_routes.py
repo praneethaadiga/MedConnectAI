@@ -14,6 +14,7 @@ from flask_login import (
 
 from datetime import datetime
 
+from models import appointment
 from models.db import db
 from models.doctor import Doctor
 from models.patient import Patient
@@ -109,6 +110,9 @@ def my_appointments():
         user_id=current_user.id
     ).first()
 
+    if not patient:
+        flash("Patient profile not found.", "danger")
+        return redirect(url_for("auth.logout"))
     appointments = Appointment.query.filter_by(
         patient_id=patient.id
     ).order_by(
@@ -119,3 +123,27 @@ def my_appointments():
         "my_appointments.html",
         appointments=appointments
     )
+
+
+@appointment_bp.route("/appointment/cancel/<int:id>")
+@login_required
+def cancel_appointment(id):
+
+    appointment = Appointment.query.get_or_404(id)
+
+    patient = Patient.query.filter_by(
+        user_id=current_user.id
+    ).first()
+
+    if appointment.patient_id != patient.id:
+        flash("Unauthorized", "danger")
+        return redirect(url_for("appointment_bp.my_appointments"))
+
+    if appointment.status == "Pending":
+        appointment.status = "Cancelled"
+        db.session.commit()
+        flash("Appointment Cancelled Successfully", "success")
+    else:
+        flash("Only pending appointments can be cancelled.", "warning")
+
+    return redirect(url_for("appointment_bp.my_appointments"))

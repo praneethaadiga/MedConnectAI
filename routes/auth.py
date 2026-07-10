@@ -223,7 +223,7 @@ def doctor_login():
         flash("Invalid Email or Password", "danger")
 
     # return render_template("doctor_login.html")
-    return redirect(url_for("doctor.dashboard"))
+    return render_template("doctor_login.html")
 
 @auth.route("/logout")
 @login_required

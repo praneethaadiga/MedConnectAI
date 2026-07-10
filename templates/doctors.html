@@ -52,11 +52,23 @@ block content %} {% include "navbar.html" %}
 
           <p>🏥 {{ doctor.hospital }}</p>
 
-          <p>⭐ {{ doctor.rating }}</p>
+          <p>⭐ <strong>{{ doctor.rating }}</strong> / 5</p>
+
+          <p>🎓 {{ doctor.qualification }}</p>
+
+          <p>💼 {{ doctor.experience }} Years Experience</p>
 
           <p>💰 ₹{{ doctor.consultation_fee }}</p>
 
           <p>📍 {{ doctor.address }}</p>
+
+          <p>📞 {{ doctor.phone }}</p>
+
+          {% if doctor.distance %}
+
+          <p>📍 {{ "%.2f"|format(doctor.distance) }} km away</p>
+
+          {% endif %}
 
           <p>
             {% if doctor.available %}
@@ -66,12 +78,20 @@ block content %} {% include "navbar.html" %}
             {% endif %}
           </p>
 
+          {% if doctor.available %}
+
           <a
-            href="/appointment/book/{{ doctor.id }}"
-            class="btn btn-success w-100"
+            href="{{ url_for('appointment_bp.book_page', doctor_id=doctor.id) }}"
+            class="btn btn-primary"
           >
             Book Appointment
           </a>
+
+          {% else %}
+
+          <button class="btn btn-secondary" disabled>Doctor Unavailable</button>
+
+          {% endif %}
         </div>
       </div>
     </div>

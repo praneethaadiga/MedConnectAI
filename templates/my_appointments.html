@@ -1,72 +1,22 @@
-<!-- {% extends "base.html" %} {% block content %} {% include "navbar.html" %}
-
-<div class="container mt-5">
-  <h2>My Appointments</h2>
-
-  <table class="table table-bordered">
-    <thead>
-      <tr>
-        <th>Doctor</th>
-
-        <th>Date</th>
-
-        <th>Time</th>
-
-        <th>Queue</th>
-
-        <th>Wait</th>
-
-        <th>Status</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      {% for a in appointments %}
-
-      <tr>
-        <td>{{ a.doctor.name }}</td>
-
-        <td>{{ a.appointment_date }}</td>
-
-        <td>{{ a.appointment_time }}</td>
-
-        <td>{{ a.queue_number }}</td>
-
-        <td>{{ a.estimated_wait }} mins</td>
-
-        <td>
-          <span class="badge bg-warning"> {{ a.status }} </span>
-        </td>
-      </tr>
-
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-
-{% endblock %} -->
 {% extends "base.html" %} {% block title %} My Appointments {% endblock %} {%
 block content %} {% include "navbar.html" %}
 
 <div class="container mt-5">
   <h2 class="mb-4">My Appointments</h2>
 
+  {% if appointments %}
+
   <table class="table table-bordered table-hover">
     <thead class="table-primary">
       <tr>
         <th>Doctor</th>
-
         <th>Hospital</th>
-
         <th>Date</th>
-
         <th>Time</th>
-
         <th>Queue</th>
-
         <th>Waiting</th>
-
         <th>Status</th>
+        <th>Action</th>
       </tr>
     </thead>
 
@@ -87,17 +37,47 @@ block content %} {% include "navbar.html" %}
         <td>{{ appointment.estimated_wait }} mins</td>
 
         <td>
-          {% if appointment.status=="Pending" %}
+          {% if appointment.status == "Pending" %}
 
-          <span class="badge bg-warning"> Pending </span>
+          <span class="badge bg-warning text-dark"> Pending </span>
 
-          {% elif appointment.status=="Accepted" %}
+          {% elif appointment.status == "Accepted" %}
 
           <span class="badge bg-success"> Accepted </span>
 
-          {% else %}
+          {% elif appointment.status == "Completed" %}
+
+          <span class="badge bg-primary"> Completed </span>
+
+          {% elif appointment.status == "Cancelled" %}
+
+          <span class="badge bg-secondary"> Cancelled </span>
+
+          {% elif appointment.status == "Rejected" %}
 
           <span class="badge bg-danger"> Rejected </span>
+
+          {% endif %}
+        </td>
+
+        <td>
+          {% if appointment.status == "Pending" %}
+
+          <a
+            href="{{ url_for('appointment_bp.cancel_appointment', id=appointment.id) }}"
+            class="btn btn-danger btn-sm"
+            onclick="
+              return confirm(
+                'Are you sure you want to cancel this appointment?',
+              );
+            "
+          >
+            Cancel
+          </a>
+
+          {% else %}
+
+          <span class="text-muted"> No Action </span>
 
           {% endif %}
         </td>
@@ -106,6 +86,14 @@ block content %} {% include "navbar.html" %}
       {% endfor %}
     </tbody>
   </table>
+
+  {% else %}
+
+  <div class="alert alert-info text-center">
+    <h5>No appointments found.</h5>
+  </div>
+
+  {% endif %}
 </div>
 
 {% endblock %}

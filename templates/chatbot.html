@@ -1,0 +1,66 @@
+{% extends "base.html" %} {% block title %} AI Assistant {% endblock %} {% block
+content %} {% include "navbar.html" %}
+
+<div class="container mt-5">
+  <h2>🤖 MedConnectAI Assistant</h2>
+
+  <div
+    id="chat-box"
+    class="border rounded p-3 mb-3"
+    style="height: 400px; overflow-y: auto"
+  ></div>
+
+  <div class="input-group">
+    <input
+      id="message"
+      class="form-control"
+      placeholder="Describe your symptoms..."
+    />
+
+    <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  async function sendMessage() {
+    let input = document.getElementById("message");
+
+    let message = input.value;
+
+    if (message == "") return;
+
+    let box = document.getElementById("chat-box");
+
+    box.innerHTML += `
+        <div class="text-end mb-2">
+            <b>You:</b> ${message}
+        </div>
+    `;
+
+    input.value = "";
+
+    const response = await fetch("/chatbot/ask", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        message: message,
+      }),
+    });
+
+    const data = await response.json();
+
+    box.innerHTML += `
+        <div class="text-start mb-3">
+            <b>AI:</b> ${data.reply}
+        </div>
+    `;
+
+    box.scrollTop = box.scrollHeight;
+  }
+</script>
+
+{% endblock %}

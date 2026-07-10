@@ -19,11 +19,17 @@ content %}
         </p>
 
         <div class="mt-4">
-          <a href="/patient/login" class="btn btn-light btn-lg me-3">
+          <a
+            href="{{ url_for('auth.patient_login') }}"
+            class="btn btn-light btn-lg me-3"
+          >
             Patient Login
           </a>
 
-          <a href="/doctor/login" class="btn btn-outline-light btn-lg">
+          <a
+            href="{{ url_for('auth.doctor_login') }}"
+            class="btn btn-outline-light btn-lg"
+          >
             Doctor Login
           </a>
         </div>

@@ -13,6 +13,8 @@ from routes.doctor_routes import doctor_bp
 from routes.auth import auth   # <-- ADD THIS
 from routes.appointment_routes import appointment_bp
 from routes.doctor_dashboard import doctor
+from routes.chatbot import chatbot
+from routes.patient_dashboard import patient
 app = Flask(__name__)
 
 app.config.from_object(Config)
@@ -26,7 +28,9 @@ app.register_blueprint(auth)   # <-- ADD THIS
 app.register_blueprint(doctor)
 app.register_blueprint(doctor_bp)
 app.register_blueprint(appointment_bp)
-app.register_blueprint(doctor)
+app.register_blueprint(chatbot)
+app.register_blueprint(patient)
+# app.register_blueprint(doctor)
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))

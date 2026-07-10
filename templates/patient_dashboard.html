@@ -3,7 +3,9 @@ block content %} {% include "navbar.html" %}
 
 <div class="dashboard">
   {% include "sidebar.html" %}
-
+  <a href="{{ url_for('patient.profile') }}" class="btn btn-info mb-3">
+    My Profile
+  </a>
   <div class="content">
     <h2>Welcome {{ patient.name }} 👋</h2>
 

@@ -2,11 +2,17 @@
 block content %} {% include "navbar.html" %}
 
 <div class="container mt-5">
-  <h2>Welcome Dr. {{ doctor.name }}</h2>
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Welcome {{ doctor.name }}</h2>
+
+    <a href="{{ url_for('doctor.profile') }}" class="btn btn-info">
+      My Profile
+    </a>
+  </div>
 
   <hr />
 
-  <!-- Availability Button -->
+  <!-- Availability -->
 
   {% if doctor.available %}
 
@@ -31,32 +37,47 @@ block content %} {% include "navbar.html" %}
   <!-- Statistics -->
 
   <div class="row mb-4">
-    <div class="col-md-4">
-      <div class="card shadow">
-        <div class="card-body text-center">
-          <h5>Pending</h5>
+    <div class="col-md-3">
+      <div class="card shadow text-center">
+        <div class="card-body">
+          <h5>Today's Appointments</h5>
+          <h2>{{ today_count }}</h2>
+        </div>
+      </div>
+    </div>
 
+    <div class="col-md-3">
+      <div class="card shadow text-center">
+        <div class="card-body">
+          <h5>Pending</h5>
           <h2>{{ pending }}</h2>
         </div>
       </div>
     </div>
 
-    <div class="col-md-4">
-      <div class="card shadow">
-        <div class="card-body text-center">
+    <div class="col-md-3">
+      <div class="card shadow text-center">
+        <div class="card-body">
           <h5>Accepted</h5>
-
           <h2>{{ accepted }}</h2>
         </div>
       </div>
     </div>
 
-    <div class="col-md-4">
-      <div class="card shadow">
-        <div class="card-body text-center">
+    <div class="col-md-3">
+      <div class="card shadow text-center">
+        <div class="card-body">
           <h5>Rejected</h5>
-
           <h2>{{ rejected }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="card shadow text-center">
+        <div class="card-body">
+          <h5>Completed</h5>
+          <h2>{{ completed }}</h2>
         </div>
       </div>
     </div>
@@ -64,18 +85,18 @@ block content %} {% include "navbar.html" %}
 
   <h3 class="mb-3">Today's Appointments</h3>
 
-  <table class="table table-hover table-bordered">
+  {% if appointments %}
+
+  <table class="table table-bordered table-hover">
     <thead class="table-primary">
       <tr>
+        <th>Queue</th>
         <th>Patient</th>
-
         <th>Date</th>
-
         <th>Time</th>
-
+        <th>Symptoms</th>
         <th>Status</th>
-
-        <th>Action</th>
+        <th width="250">Action</th>
       </tr>
     </thead>
 
@@ -83,20 +104,28 @@ block content %} {% include "navbar.html" %}
       {% for appointment in appointments %}
 
       <tr>
+        <td>{{ appointment.queue_number }}</td>
+
         <td>{{ appointment.patient.name }}</td>
 
         <td>{{ appointment.appointment_date }}</td>
 
         <td>{{ appointment.appointment_time }}</td>
 
+        <td>{{ appointment.symptoms }}</td>
+
         <td>
-          {% if appointment.status=="Pending" %}
+          {% if appointment.status == "Pending" %}
 
           <span class="badge bg-warning"> Pending </span>
 
-          {% elif appointment.status=="Accepted" %}
+          {% elif appointment.status == "Accepted" %}
 
           <span class="badge bg-success"> Accepted </span>
+
+          {% elif appointment.status == "Completed" %}
+
+          <span class="badge bg-primary"> Completed </span>
 
           {% else %}
 
@@ -106,20 +135,32 @@ block content %} {% include "navbar.html" %}
         </td>
 
         <td>
-          {% if appointment.status=="Pending" %}
+          {% if appointment.status == "Pending" %}
 
           <a
-            href="{{ url_for('doctor.accept_appointment', appointment_id=appointment.id) }}"
+            href="{{ url_for('doctor.accept_appointment',
+                        appointment_id=appointment.id) }}"
             class="btn btn-success btn-sm"
           >
             Accept
           </a>
 
           <a
-            href="{{ url_for('doctor.reject_appointment', appointment_id=appointment.id) }}"
+            href="{{ url_for('doctor.reject_appointment',
+                        appointment_id=appointment.id) }}"
             class="btn btn-danger btn-sm"
           >
             Reject
+          </a>
+
+          {% elif appointment.status == "Accepted" %}
+
+          <a
+            href="{{ url_for('doctor.complete_appointment',
+                        appointment_id=appointment.id) }}"
+            class="btn btn-primary btn-sm"
+          >
+            Complete
           </a>
 
           {% else %}
@@ -133,6 +174,20 @@ block content %} {% include "navbar.html" %}
       {% endfor %}
     </tbody>
   </table>
+
+  {% else %}
+
+  <div class="alert alert-info">No appointments for today.</div>
+
+  {% endif %}
 </div>
 
 {% endblock %}
+<!-- <div class="col-md-3">
+  <div class="card shadow text-center">
+    <div class="card-body">
+      <h5>Completed</h5>
+      <h2>{{ completed }}</h2>
+    </div>
+  </div>
+</div> -->

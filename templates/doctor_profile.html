@@ -1,0 +1,76 @@
+{% extends "base.html" %} {% block title %}Doctor Profile{% endblock %} {% block
+content %} {% include "navbar.html" %}
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3>Doctor Profile</h3>
+    </div>
+
+    <div class="card-body">
+      <table class="table table-bordered">
+        <tr>
+          <th width="30%">Name</th>
+          <td>{{ doctor.name }}</td>
+        </tr>
+
+        <tr>
+          <th>Specialization</th>
+          <td>{{ doctor.specialization }}</td>
+        </tr>
+
+        <tr>
+          <th>Hospital</th>
+          <td>{{ doctor.hospital }}</td>
+        </tr>
+
+        <tr>
+          <th>Experience</th>
+          <td>{{ doctor.experience }} Years</td>
+        </tr>
+
+        <tr>
+          <th>Consultation Fee</th>
+          <td>₹{{ doctor.consultation_fee }}</td>
+        </tr>
+
+        <tr>
+          <th>Phone</th>
+          <td>{{ doctor.phone }}</td>
+        </tr>
+
+        <tr>
+          <th>Address</th>
+          <td>{{ doctor.address }}</td>
+        </tr>
+
+        <tr>
+          <th>Rating</th>
+          <td>⭐ {{ doctor.rating }}</td>
+        </tr>
+
+        <tr>
+          <th>Availability</th>
+
+          <td>
+            {% if doctor.available %}
+            <span class="badge bg-success">Available</span>
+            {% else %}
+            <span class="badge bg-danger">Unavailable</span>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+
+      <a href="{{ url_for('doctor.edit_profile') }}" class="btn btn-primary">
+        Edit Profile
+      </a>
+
+      <a href="{{ url_for('doctor.dashboard') }}" class="btn btn-secondary">
+        Back
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
